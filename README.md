@@ -57,6 +57,7 @@
 | [0015-3sum](https://github.com/Vyshnavi-V/Leetcode/tree/master/0015-3sum) |
 | [0075-sort-colors](https://github.com/Vyshnavi-V/Leetcode/tree/master/0075-sort-colors) |
 | [0125-valid-palindrome](https://github.com/Vyshnavi-V/Leetcode/tree/master/0125-valid-palindrome) |
+| [0160-intersection-of-two-linked-lists](https://github.com/Vyshnavi-V/Leetcode/tree/master/0160-intersection-of-two-linked-lists) |
 | [0167-two-sum-ii-input-array-is-sorted](https://github.com/Vyshnavi-V/Leetcode/tree/master/0167-two-sum-ii-input-array-is-sorted) |
 | [0189-rotate-array](https://github.com/Vyshnavi-V/Leetcode/tree/master/0189-rotate-array) |
 | [0283-move-zeroes](https://github.com/Vyshnavi-V/Leetcode/tree/master/0283-move-zeroes) |
@@ -134,6 +135,7 @@
 |  |
 | ------- |
 | [0003-longest-substring-without-repeating-characters](https://github.com/Vyshnavi-V/Leetcode/tree/master/0003-longest-substring-without-repeating-characters) |
+| [0160-intersection-of-two-linked-lists](https://github.com/Vyshnavi-V/Leetcode/tree/master/0160-intersection-of-two-linked-lists) |
 | [0169-majority-element](https://github.com/Vyshnavi-V/Leetcode/tree/master/0169-majority-element) |
 | [0438-find-all-anagrams-in-a-string](https://github.com/Vyshnavi-V/Leetcode/tree/master/0438-find-all-anagrams-in-a-string) |
 | [0496-next-greater-element-i](https://github.com/Vyshnavi-V/Leetcode/tree/master/0496-next-greater-element-i) |
@@ -303,6 +305,7 @@
 ## Linked List
 |  |
 | ------- |
+| [0160-intersection-of-two-linked-lists](https://github.com/Vyshnavi-V/Leetcode/tree/master/0160-intersection-of-two-linked-lists) |
 | [0622-design-circular-queue](https://github.com/Vyshnavi-V/Leetcode/tree/master/0622-design-circular-queue) |
 | [0641-design-circular-deque](https://github.com/Vyshnavi-V/Leetcode/tree/master/0641-design-circular-deque) |
 <!---LeetCode Topics End-->
