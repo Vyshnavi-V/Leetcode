@@ -306,6 +306,7 @@
 |  |
 | ------- |
 | [0160-intersection-of-two-linked-lists](https://github.com/Vyshnavi-V/Leetcode/tree/master/0160-intersection-of-two-linked-lists) |
+| [0328-odd-even-linked-list](https://github.com/Vyshnavi-V/Leetcode/tree/master/0328-odd-even-linked-list) |
 | [0622-design-circular-queue](https://github.com/Vyshnavi-V/Leetcode/tree/master/0622-design-circular-queue) |
 | [0641-design-circular-deque](https://github.com/Vyshnavi-V/Leetcode/tree/master/0641-design-circular-deque) |
 <!---LeetCode Topics End-->
