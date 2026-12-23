@@ -263,6 +263,7 @@
 ## Recursion
 |  |
 | ------- |
+| [0206-reverse-linked-list](https://github.com/Vyshnavi-V/Leetcode/tree/master/0206-reverse-linked-list) |
 | [0394-decode-string](https://github.com/Vyshnavi-V/Leetcode/tree/master/0394-decode-string) |
 | [0509-fibonacci-number](https://github.com/Vyshnavi-V/Leetcode/tree/master/0509-fibonacci-number) |
 | [1823-find-the-winner-of-the-circular-game](https://github.com/Vyshnavi-V/Leetcode/tree/master/1823-find-the-winner-of-the-circular-game) |
@@ -315,6 +316,7 @@
 | [0141-linked-list-cycle](https://github.com/Vyshnavi-V/Leetcode/tree/master/0141-linked-list-cycle) |
 | [0142-linked-list-cycle-ii](https://github.com/Vyshnavi-V/Leetcode/tree/master/0142-linked-list-cycle-ii) |
 | [0160-intersection-of-two-linked-lists](https://github.com/Vyshnavi-V/Leetcode/tree/master/0160-intersection-of-two-linked-lists) |
+| [0206-reverse-linked-list](https://github.com/Vyshnavi-V/Leetcode/tree/master/0206-reverse-linked-list) |
 | [0328-odd-even-linked-list](https://github.com/Vyshnavi-V/Leetcode/tree/master/0328-odd-even-linked-list) |
 | [0622-design-circular-queue](https://github.com/Vyshnavi-V/Leetcode/tree/master/0622-design-circular-queue) |
 | [0641-design-circular-deque](https://github.com/Vyshnavi-V/Leetcode/tree/master/0641-design-circular-deque) |
