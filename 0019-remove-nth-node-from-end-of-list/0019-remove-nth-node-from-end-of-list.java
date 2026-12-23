@@ -10,43 +10,34 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        // Iterative Approach
-        //  Calculate the length of the linked list
-        int length=1;
-        ListNode current=head;
-        // Traverse until the last node and count the nodes
-        while(current.next!=null){
-            length++;
-            current=current.next;
-        }
-        // If there is only one node, remove it
-        if(head.next==null){
-            head=null;
-        return head;
-        }
-        // Edge Case: If n equals the length, remove the first node (head)
-        if(length==n){
-            head=head.next;
-        return head;
-        }
-        //  Calculate the target position from the beginning
-        int pos=length-n; // 5-2=3
-        current=head; //Reset current to the first node
-        for(int i=0;i<pos-1;i++){  // Move to the node just before the target node
-            current=current.next;
-        }
-        // Skip the target node by connecting to the next node
-        current.next=current.next.next;
-    // Return the updated linked list   
-    return head;
+        // Create a dummy node with value 0 before the original head
+        // 0->1->2->3->4->5->null || 0->1->null (To deal with cases where there is only one node and n=1 )
+       ListNode dummyNode=new ListNode(0); 
+       // Make dummy Node the head
+       dummyNode.next=head;
+       head=dummyNode;
+       // Start both pointers from the dummy node
+       ListNode slow=head;
+       ListNode fast=head;
+       // Move fast pointer n+1 steps ahead. This maintains a gap of n nodes between slow and fast
+       for(int i=0;i<=n;i++){
+        fast=fast.next;
+       }
+       // Move both pointers one step at a time. When fast reaches null, slow will be just before the target node
+       while(fast!=null){
+        slow=slow.next;
+        fast=fast.next;
+       }
+       slow.next=slow.next.next; // Skip the target node to remove it from the linked list
+    return dummyNode.next; // Return the updated list (dummyNode.next is the actual head)
+       
     }
 }
 
 /*
-Time Complexity: O(n)
-- One traversal to calculate the length.
-- Another traversal to reach the target node.
+TIME COMPLEXITY:
+O(n) - We traverse the linked list using the fast and slow pointers.
 
-Space Complexity: O(1)
-- Only a few variables and pointers are used.
- */
+SPACE COMPLEXITY:
+O(1) - We use only a constant number of pointer variables.
+*/
