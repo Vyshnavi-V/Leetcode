@@ -10,42 +10,38 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        // Brute Force Approach
-        HashMap<Integer,Integer> map = new HashMap<>();
-        ListNode current=head;
-        // Step 1: Store the frequency of each value
-        while(current!=null){
-            // Traverse the linked list and count occurrences
-            map.put(current.val,map.getOrDefault(current.val,0)+1);
-            current=current.next;
-        }
-        current=head;
-        ListNode dummy=new ListNode(0); // Create a dummy node 
+        // Optimized Approach - Two Pointers + Dummy Node
+        ListNode dummy = new ListNode(0); // Create a dummy node pointing to the head
         dummy.next=head;
-        ListNode temp=dummy; // temp points to the last node retained in the result
-        // Step 2: Traverse the list again
-        while(current!=null){
-            // If the value occurs more than once, skip this node
-            if(map.get(current.val)>1){
-                current=current.next;
+        ListNode prev=dummy; // prev points to the last node that should remain in the result
+        ListNode current=head; // current is used to traverse the linked list
+        int val;
+        // Traverse while current and its next node exist
+        while(current!=null && current.next!=null){
+            // Check whether two consecutive nodes have the same value
+            if(current.val==current.next.val){
+                val=current.val; // Store the duplicate value
+                // Skip all nodes containing this duplicate value
+                while(current!=null && val==current.val){ 
+                    current=current.next;
+                }
             }
-            // Keep the node because its value occurs only once
+           
             else{
-                temp.next=current;
-                temp=current; // Move temp to the retained node
-                current=current.next; // Move to the next node
+                prev.next=current; // Current value is unique, so keep this node
+                current=current.next; // Move current to the next node
+                prev=prev.next; // Move prev to the last retained node
             }
-        }
-        temp.next=null; // Disconnect any remaining duplicate nodes at the end
-    return dummy.next; // Return the updated list, skipping the dummy node
+        }  
+        prev.next=current; // Connect the last retained node to the remaining node or null
+    return dummy.next;  // Return the updated list, skipping the dummy node
     }
 }
-
 /*
 Time Complexity: O(n)
-- First traversal counts frequencies.
-- Second traversal builds the result.
+- Each node is visited at most once.
 
-Space Complexity: O(n)
-- HashMap stores the frequency of each distinct value.
+Space Complexity: O(1)
+- Only pointers and one integer variable are used.
+- No extra data structure is required.
 */
