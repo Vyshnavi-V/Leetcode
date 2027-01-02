@@ -10,76 +10,56 @@
  */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        // Approach 1
-        // Create pointers to traverse both input lists.
+        // Stack+Linked List Approach
         ListNode lst1=l1;
         ListNode lst2=l2;
-        // Dummy node to build the result list.
-        ListNode dummy = new ListNode(0);
-        ListNode current=dummy;
+        Stack<Integer> stack1 = new Stack<>();
+        Stack<Integer> stack2 = new Stack<>();
+        // STEP 1: Push all digits of both linked lists into separate stacks.
+        while(lst1!=null){
+            stack1.push(lst1.val);
+            lst1=lst1.next;
+        }
+        while(lst2!=null){
+            stack2.push(lst2.val);
+            lst2=lst2.next;
+        }
+        ListNode result = new ListNode(0); // STEP 2: Create a dummy node to build the result list.
+        ListNode current=result;
         int sum=0,carry=0;
-        // STEP 1: Reverse the first linked list.
-        ListNode prev1=null;
-        ListNode curr1=lst1;
-        while(curr1!=null){
-            ListNode nxt = curr1.next; // Store the next node before reversing the link.
-            curr1.next=prev1; // Reverse the current node's link.
-            // Move prev1 and curr1 forward.
-            prev1=curr1; 
-            curr1=nxt;
-        }
-        lst1=prev1; // Update lst1 to point to the reversed list.
-        // STEP 2: Reverse the second linked list.
-        ListNode prev2=null;
-        ListNode curr2=lst2;
-        while(curr2!=null){
-            ListNode nxt = curr2.next; // Store the next node.
-            curr2.next=prev2;  // Reverse the current node's link.
-            // Move prev2 and curr2 forward.
-            prev2=curr2;
-            curr2=nxt;
-        }
-        lst2=prev2;  // Update lst2 to point to the reversed list.
-        // STEP 3: Add both reversed lists.
-        while(lst1!=null || lst2!=null || carry!=0){
-            sum=carry;  // Start with the carry from the previous addition.
-            // Add the digit from the first list.
-            if(lst1!=null){
-                sum+=lst1.val;
-                lst1=lst1.next;
+        // Continue until both stacks are empty and no carry is left.
+        while(!stack1.isEmpty() || !stack2.isEmpty() || carry!=0){
+            sum=carry; // Start with the carry from the previous addition.
+            // Pop the top digit from the first stack and add it.
+            if(!stack1.isEmpty()){
+                sum+=stack1.pop();
             }
-            // Add the digit from the second list.
-            if(lst2!=null){
-                sum+=lst2.val;
-                lst2=lst2.next;
+            // Pop the top digit from the second stack and add it.
+            if(!stack2.isEmpty()){
+                sum+=stack2.pop();
             }
-            carry=sum/10; // Calculate the carry.
+            carry=sum/10;  // Calculate the carry for the next iteration.
             current.next=new ListNode(sum%10); // Extract the current digit and create a new node.
-            current=current.next; // Move current to the newly created node.
+            current=current.next;  // Move current to the newly created node.
         }
-        // STEP 4: Reverse the result list to restore forward order.
-        
-        ListNode prev3=null;
-        ListNode curr3=dummy.next;
-        dummy.next=null;
-        while(curr3!=null){
-            ListNode nxt = curr3.next;
-            curr3.next=prev3;
-            prev3=curr3;
-            curr3=nxt;
+         // STEP 3: Reverse the result list. Addition creates digits in reverse order.
+        ListNode prev=null;
+        current=result.next;
+        while(current!=null){
+            ListNode nxt=current.next; // Store the next node before changing the link.
+            current.next=prev; // Reverse the current node's link.
+            prev=current;
+            current=nxt;
         }
         
-    return prev3;  // Return the head of the reversed result list.
+    return prev;  // Return the head of the final result list.
+
     }
 }
+
 /*
 Time Complexity: O(n + m)
-- Reverse first list: O(n)
-- Reverse second list: O(m)
-- Addition: O(max(n, m))
-- Reverse result: O(max(n, m))
-
-Auxiliary Space Complexity: O(1)
-- Only a constant number of pointers and variables are used.
-- Result list requires O(max(n, m)) space.
+Space Complexity: O(n + m)
+- Two stacks store the input digits.
+- A new linked list stores the result.
 */
